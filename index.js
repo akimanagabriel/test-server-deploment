@@ -1,0 +1,15 @@
+const express = require('express');
+require('dotenv').config({ debug: true });
+
+const app = express();
+
+const port = process.env.PORT || 3000;
+const message = process.env.MESSAGE || 'Hello, World!';
+
+app.get('/', (req, res) => {
+    res.send(message);
+});
+
+app.listen(port, () => {
+    console.log(`Example app listening at http://localhost:${port}`);
+});
